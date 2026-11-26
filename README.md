@@ -135,25 +135,23 @@ L = \underbrace{h^3\sum_{i\in V} w_i\,g(z_i)\,\frac{|\mathbf J_i\times\mathbf B_
   $p(d) = \tfrac12\left[1+\cos\left(\pi\,d/(n_d-1)\right)\right]$, $d = 0,\dots,n_d-1$ counted from the
   inner edge of the buffer (Wiegelmann 2004). The side and top faces are kept at the initial
   potential field.
-* **Mask $m$.** $m=1$ in the observed field of view and $m=0$ in the padding
-  (Sect. [4.6](#46-lower-boundary-padding-instead-of-preprocessing)). The option
-  `mask = transverse` uses $m = |\mathbf B_t|/\max|\mathbf B_t|$ in the data instead.
-* **Height weight $g(z)$** of the force-free term (new), defined below, with $g_0$ =
-  `l1_layer_bottom` (0.1) and $z_L$ = `l1_layer_mm` (2 Mm). The photosphere and the low
-  chromosphere are not force-free (plasma $\beta\sim1$) and the measured photospheric field is
+* **Height weight $g(z)$** of the force-free term (new):
+
+  ```math
+  g(z)=\begin{cases} g_0+(1-g_0)\,\tfrac12\left[1-\cos\left(\pi z/z_L\right)\right], & z\lt z_L,\\ 1, & z\ge z_L,\end{cases}
+  ```
+
+  with $g_0$ = `l1_layer_bottom` (0.1) and $z_L$ = `l1_layer_mm` (2 Mm). The photosphere and the
+  low chromosphere are not force-free (plasma $\beta\sim1$) and the measured photospheric field is
   in general not compatible with a force-free field above it (Metcalf et al. 1995). The reduced
   weight lets the Lorentz forces required by the boundary data reside in this layer instead of
   removing them by modifying the data (preprocessing), whereas $\nabla\cdot\mathbf B=0$ and the
   data term keep their full weight everywhere. Setting `l1_layer_mm = 0` restores the standard
-  functional. The height weight of the force-free term is
-
-```math
-g(z)=g_0+(1-g_0) 1/2 \left[1-\cos\left(\pi z/z_L\right)\right], z \lt z_L,
-```
-```math
-g(z)=1, z\ge z_L,
-```
-
+  functional.
+* **Mask $m$.** $m=1$ in the observed field of view and $m=0$ in the padding
+  (Sect. [4.6](#46-lower-boundary-padding-instead-of-preprocessing)). The option
+  `mask = transverse` uses $m = |\mathbf B_t|/\max|\mathbf B_t|$ in the data instead.
+  
 **Why $\lambda_2>1$.** $L_1$ and $L_2$ are both homogeneous of degree 2 in $\mathbf B$. Weakening
 the field by a factor $(1-\varepsilon)$ in a sub-volume $V'$ decreases $L_1$ in first order,
 $\delta L_1\approx-2\varepsilon L_1(V')$, while the divergence needed at the boundary of $V'$
