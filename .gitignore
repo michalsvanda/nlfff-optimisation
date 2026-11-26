@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# data and results
+*.fits
+*.npz
+nlfff_checkpoints/
+log.txt
+# benchmark outputs
+B_metrics*
+B0_forcefree*
