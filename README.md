@@ -137,9 +137,9 @@ L = \underbrace{h^3\sum_{i\in V} w_i\,g(z_i)\,\frac{|\mathbf J_i\times\mathbf B_
   potential field.
 * **Height weight $g(z)$** of the force-free term (new):
 
-  ```math
-  g(z)=\begin{cases} g_0+(1-g_0)\,\tfrac12\left[1-\cos\left(\pi z/z_L\right)\right], & z\lt z_L,\\ 1, & z\ge z_L,\end{cases}
-  ```
+```math
+g(z)=\begin{cases} g_0+(1-g_0)\,\tfrac12\left[1-\cos\left(\pi z/z_L\right)\right], & z\lt z_L,\\ 1, & z\ge z_L,\end{cases}
+```
 
   with $g_0$ = `l1_layer_bottom` (0.1) and $z_L$ = `l1_layer_mm` (2 Mm). The photosphere and the
   low chromosphere are not force-free (plasma $\beta\sim1$) and the measured photospheric field is
