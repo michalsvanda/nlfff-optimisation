@@ -9,14 +9,16 @@ Wheatland, Sturrock & Roumeliotis (2000) in the form developed by Wiegelmann (20
 Wiegelmann et al. (2012), with several modifications of the functional, of the treatment of the
 lower boundary and of the numerics. It was developed for the extrapolation of a time series of
 ensemble-averaged vector magnetograms of a bipolar active region (Švanda et al. 2025 and the
-follow-up study), but in principle it can be applied to any vector magnetogram on a uniform grid.
+follow-up study), but in principle it can be applied to any vector magnetogram on a uniform grid, 
+yet, it might require some tweaking in terms of the grids, units etc. 
+
+Dislaimer: The code comes with no warranty, it is provided "as is", it may contain errors. Use of
+the code is at your sole risk. The code is provided under the GPL license. 
 
 | Directory | Contents |
 |---|---|
 | [`extrapolation/`](extrapolation) | `nlfff_extrapolation.py` (the extrapolation), `config.ini` (all parameters), `diagnose_level.py` (height profiles of a result) |
 | [`benchmarks/`](benchmarks) | `compute_B_benchmark.py` (metrics of the extrapolated fields), `compute_B0_forcefree_metrics.py` (metrics of the input magnetograms); detailed description in [`benchmarks/README.md`](benchmarks/README.md) |
-
-The licence of the code has not been decided yet, see [Licence](#licence).
 
 ---
 
@@ -135,19 +137,20 @@ L = \underbrace{h^3\sum_{i\in V} w_i\,g(z_i)\,\frac{|\mathbf J_i\times\mathbf B_
   $p(d) = \tfrac12\left[1+\cos\left(\pi\,d/(n_d-1)\right)\right]$, $d = 0,\dots,n_d-1$ counted from the
   inner edge of the buffer (Wiegelmann 2004). The side and top faces are kept at the initial
   potential field.
-* **Height weight $g(z)$** of the force-free term (new):
-
-```math
-g(z)=\begin{cases} g_0+(1-g_0)\,\tfrac12\left[1-\cos\left(\pi z/z_L\right)\right], & z\lt z_L,\\ 1, & z\ge z_L,\end{cases}
-```
-
-  with $g_0$ = `l1_layer_bottom` (0.1) and $z_L$ = `l1_layer_mm` (2 Mm). The photosphere and the
+* **Height weight $g(z)$** of the force-free term. The photosphere and the
   low chromosphere are not force-free (plasma $\beta\sim1$) and the measured photospheric field is
   in general not compatible with a force-free field above it (Metcalf et al. 1995). The reduced
   weight lets the Lorentz forces required by the boundary data reside in this layer instead of
   removing them by modifying the data (preprocessing), whereas $\nabla\cdot\mathbf B=0$ and the
   data term keep their full weight everywhere. Setting `l1_layer_mm = 0` restores the standard
-  functional.
+  functional. Two parameters describe the transition $g_0$ = `l1_layer_bottom` (0.1) and $z_L$ = `l1_layer_mm` (2 Mm),
+  following the definition of the weight $g(z)$,
+
+```math
+g(z)=\begin{cases} g_0+(1-g_0)\,\tfrac12\left[1-\cos\left(\pi z/z_L\right)\right], & z\lt z_L,\\ 1, & z\ge z_L,\end{cases}
+```
+
+  
 * **Mask $m$.** $m=1$ in the observed field of view and $m=0$ in the padding
   (Sect. [4.6](#46-lower-boundary-padding-instead-of-preprocessing)). The option
   `mask = transverse` uses $m = |\mathbf B_t|/\max|\mathbf B_t|$ in the data instead.
