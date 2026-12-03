@@ -12,7 +12,7 @@ ensemble-averaged vector magnetograms of a bipolar active region (Švanda et al.
 follow-up study), but in principle it can be applied to any vector magnetogram on a uniform grid, 
 yet, it might require some tweaking in terms of the grids, units etc. 
 
-Dislaimer: The code comes with no warranty, it is provided "as is", it may contain errors. Use of
+Disclaimer: The code comes with no warranty, it is provided "as is", it may contain errors. Use of
 the code is at your sole risk. The code is provided under the GPL license. 
 
 | Directory | Contents |
